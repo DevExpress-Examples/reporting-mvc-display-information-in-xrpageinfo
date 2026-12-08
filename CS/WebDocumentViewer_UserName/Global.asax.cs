@@ -10,6 +10,7 @@ using System.Web.Routing;
 using DevExpress.Web.Mvc;
 using WebDocumentViewer_UserName.Services;
 using DevExpress.XtraReports.Web.WebDocumentViewer;
+using Microsoft.Extensions.Logging;
 
 namespace WebDocumentViewer_UserName {
     // Note: For instructions on enabling IIS6 or IIS7 classic mode, 
@@ -25,7 +26,7 @@ namespace WebDocumentViewer_UserName {
             System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12;
             MVCxWebDocumentViewer.StaticInitialize();
 
-            DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize((ex, message) => System.Diagnostics.Debug.WriteLine("[{0}]: Exception occurred. Message: '{1}'. Exception Details:\r\n{2}", DateTime.Now, message, ex));
+            DevExpress.XtraReports.Web.ClientControls.LoggerService.SetLoggerFactory(LoggerFactory.Create(builder => builder.AddDebug()));
             AreaRegistration.RegisterAllAreas();
 
             GlobalConfiguration.Configure(WebApiConfig.Register);
